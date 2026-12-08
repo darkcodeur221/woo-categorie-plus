@@ -75,6 +75,15 @@ class WCP_Widget_Flash_Sale extends WCP_Widget_Base {
 				'default' => __( 'Voir tout', 'woo-categorie-plus' ),
 			)
 		);
+		$this->add_control(
+			'hide_empty',
+			array(
+				'label'       => __( 'Masquer si aucun produit', 'woo-categorie-plus' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => 'yes',
+				'description' => __( 'Le bloc disparaît pour les visiteurs quand aucun produit n’est en promotion (toujours visible dans l’éditeur).', 'woo-categorie-plus' ),
+			)
+		);
 		$this->end_controls_section();
 
 		$this->register_period_controls( true, 'yes' );
@@ -177,6 +186,9 @@ class WCP_Widget_Flash_Sale extends WCP_Widget_Base {
 		$period = $this->get_period( $s, $result['products'] );
 
 		if ( ! $this->period_allows_render( $s, $period ) ) {
+			return;
+		}
+		if ( ! $result['products'] && $this->yes( $s, 'hide_empty' ) && ! $this->is_editor() ) {
 			return;
 		}
 		$this->period_editor_hint( $s, $period );

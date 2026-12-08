@@ -249,6 +249,7 @@
 	letter-spacing: .06em;
 	text-transform: uppercase;
 	box-shadow: 0 6px 14px -6px rgba(255, 79, 123, .8);
+	box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--wcp-accent) 80%, transparent);
 	transform: rotate(8deg);
 }
 .wcp-cat__label {
@@ -318,6 +319,7 @@
 	background: var(--wcp-aurora);
 	color: #fff;
 	box-shadow: 0 8px 18px -10px rgba(255, 79, 123, .9);
+	box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--wcp-accent) 90%, transparent);
 }
 .wcp-bar__count { opacity: .55; font-size: .85em; font-variant-numeric: tabular-nums; }
 .wcp-bar__badge {
@@ -443,6 +445,7 @@
 	font-weight: 800;
 	letter-spacing: -.02em;
 	box-shadow: 0 8px 18px -6px rgba(255, 79, 123, .7);
+	box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--wcp-accent) 70%, transparent);
 	transform: rotate(-12deg);
 	transition: transform .5s var(--wcp-spring);
 }
@@ -874,11 +877,14 @@
 	color: #fff;
 	font-size: 20px;
 	box-shadow: 0 0 0 0 rgba(255, 79, 123, .6), 0 10px 24px -8px rgba(255, 79, 123, .9);
+	box-shadow: 0 0 0 0 color-mix(in srgb, var(--wcp-accent) 60%, transparent), 0 10px 24px -8px color-mix(in srgb, var(--wcp-accent) 90%, transparent);
 	animation: wcp-glow 2s ease-out infinite;
 }
 @keyframes wcp-glow {
 	70% { box-shadow: 0 0 0 14px rgba(255, 79, 123, 0), 0 10px 24px -8px rgba(255, 79, 123, .9); }
+	70% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--wcp-accent) 0%, transparent), 0 10px 24px -8px color-mix(in srgb, var(--wcp-accent) 90%, transparent); }
 	100% { box-shadow: 0 0 0 0 rgba(255, 79, 123, 0), 0 10px 24px -8px rgba(255, 79, 123, .9); }
+	100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--wcp-accent) 0%, transparent), 0 10px 24px -8px color-mix(in srgb, var(--wcp-accent) 90%, transparent); }
 }
 .wcp-flash__subtitle { margin: 8px 0 0 64px; color: rgba(255, 255, 255, .7); font-size: 13.5px; letter-spacing: .01em; }
 .wcp-flash .wcp-period { color: #fff; }
@@ -996,6 +1002,7 @@
 	font-weight: 800;
 	letter-spacing: .02em;
 	box-shadow: 0 10px 22px -8px rgba(255, 79, 123, .8);
+	box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--wcp-accent) 80%, transparent);
 	transform: rotate(-4deg);
 }
 .wcp-colcat__body { display: flex; flex: 1; flex-direction: column; gap: 7px; padding: 18px 20px 20px; }
@@ -1290,6 +1297,7 @@
 	color: #fff;
 	transform: translateY(-2px);
 	box-shadow: 0 16px 30px -14px rgba(255, 79, 123, .8);
+	box-shadow: 0 16px 30px -14px color-mix(in srgb, var(--wcp-accent) 80%, transparent);
 }
 .wcp-more:disabled { opacity: .6; cursor: progress; transform: none; }
 .wcp-feed.is-loading .wcp-more::after {
