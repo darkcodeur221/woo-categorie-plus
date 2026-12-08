@@ -34,6 +34,8 @@ class WCP_Widget_Product_Box extends WCP_Widget_Base {
 	}
 
 	protected function register_controls() {
+		$this->register_skin_controls();
+
 		$this->start_controls_section( 'section_header', array( 'label' => __( 'En-tête', 'woo-categorie-plus' ) ) );
 		$this->add_control(
 			'title',
@@ -119,7 +121,6 @@ class WCP_Widget_Product_Box extends WCP_Widget_Base {
 			array(
 				'label'     => __( 'Fond', 'woo-categorie-plus' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#ffffff',
 				'selectors' => array( '{{WRAPPER}} .wcp-box' => 'background-color: {{VALUE}};' ),
 			)
 		);
@@ -186,7 +187,6 @@ class WCP_Widget_Product_Box extends WCP_Widget_Base {
 			array(
 				'label'     => __( 'Couleur de l’icône', 'woo-categorie-plus' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#fa6338',
 				'selectors' => array(
 					'{{WRAPPER}} .wcp-box__icon'     => 'color: {{VALUE}};',
 					'{{WRAPPER}} .wcp-box__icon svg' => 'fill: {{VALUE}};',

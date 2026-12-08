@@ -704,7 +704,7 @@ class WCP_Helpers {
 			}
 		}
 
-		$html  = '<div class="wcp-card' . ( $alt ? ' has-alt' : '' ) . ( $product->is_in_stock() ? '' : ' is-oos' ) . '">';
+		$html  = '<div class="wcp-card' . ( $alt ? ' has-alt' : '' ) . ( $pct > 0 ? ' is-sale' : '' ) . ( $product->is_in_stock() ? '' : ' is-oos' ) . '">';
 		$html .= '<div class="wcp-card__mediawrap"><a class="wcp-card__media" href="' . esc_url( $link ) . '" aria-label="' . esc_attr( $name ) . '">' . $img . $alt;
 		if ( $o['flag'] && $pct > 0 ) {
 			$html .= '<span class="wcp-card__flag">' . esc_html( str_replace( '{percent}', $pct, $o['flagtpl'] ) ) . '</span>';

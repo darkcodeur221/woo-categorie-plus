@@ -553,6 +553,29 @@
 			}
 			w._wcp = 1;
 			var tabs = $all( w, '.wcp-tab' );
+			var nav = w.querySelector( '.wcp-tabs__nav' );
+			var ink = w.querySelector( '.wcp-tabs__ink' );
+			// Indicateur glissant sous l'onglet actif.
+			function moveInk() {
+				var active = nav && nav.querySelector( '.wcp-tab.is-active' );
+				if ( ! ink || ! active ) {
+					return;
+				}
+				ink.style.width = active.offsetWidth + 'px';
+				ink.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+			}
+			if ( ink && nav ) {
+				nav.classList.add( 'has-ink' );
+				ink.style.transition = 'none';
+				moveInk();
+				setTimeout( function () {
+					ink.style.transition = '';
+				}, 50 );
+				onResize( nav, moveInk );
+				if ( document.fonts && document.fonts.ready ) {
+					document.fonts.ready.then( moveInk );
+				}
+			}
 			function activate( i, focus ) {
 				tabs.forEach( function ( t, j ) {
 					var on = i === j;
@@ -568,6 +591,7 @@
 						}
 					}
 				} );
+				moveInk();
 				if ( focus ) {
 					tabs[ i ].focus();
 				}

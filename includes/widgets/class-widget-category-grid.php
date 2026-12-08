@@ -33,6 +33,8 @@ class WCP_Widget_Category_Grid extends WCP_Widget_Base {
 	}
 
 	protected function register_controls() {
+		$this->register_skin_controls();
+
 		/* --------- Contenu : catégories --------- */
 		$this->start_controls_section( 'section_categories', array( 'label' => __( 'Catégories', 'woo-categorie-plus' ) ) );
 
@@ -93,7 +95,7 @@ class WCP_Widget_Category_Grid extends WCP_Widget_Base {
 			array(
 				'label'     => __( 'Fond de la vignette', 'woo-categorie-plus' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} {{CURRENT_ITEM}} .wcp-cat__media' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} {{CURRENT_ITEM}} .wcp-cat__media' => '--wcp-tint: {{VALUE}}; background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -190,7 +192,17 @@ class WCP_Widget_Category_Grid extends WCP_Widget_Base {
 					'rounded'  => __( 'Carré arrondi', 'woo-categorie-plus' ),
 					'square'   => __( 'Carré', 'woo-categorie-plus' ),
 					'portrait' => __( 'Portrait (carte)', 'woo-categorie-plus' ),
+					'blob'     => __( 'Galet organique', 'woo-categorie-plus' ),
 				),
+			)
+		);
+		$this->add_control(
+			'tints',
+			array(
+				'label'       => __( 'Teintes pastel', 'woo-categorie-plus' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => 'yes',
+				'description' => __( 'Un fond pastel différent pour chaque vignette.', 'woo-categorie-plus' ),
 			)
 		);
 		$this->add_control(
@@ -302,7 +314,7 @@ class WCP_Widget_Category_Grid extends WCP_Widget_Base {
 			array(
 				'label'     => __( 'Fond', 'woo-categorie-plus' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#f3f1ef',
+				'description' => __( 'Utilisé si les teintes pastel sont désactivées.', 'woo-categorie-plus' ),
 				'selectors' => array( '{{WRAPPER}} .wcp-catgrid' => '--wcp-cat-bg: {{VALUE}};' ),
 			)
 		);
@@ -449,6 +461,7 @@ class WCP_Widget_Category_Grid extends WCP_Widget_Base {
 			'wcp-shape-' . sanitize_html_class( $s['shape'] ),
 			'wcp-fit-' . sanitize_html_class( $s['fit'] ),
 			'wcp-hover-' . sanitize_html_class( $s['hover'] ),
+			$this->yes( $s, 'tints' ) ? 'wcp-tints' : '',
 		);
 
 		printf(
@@ -475,7 +488,7 @@ class WCP_Widget_Category_Grid extends WCP_Widget_Base {
 				)
 			);
 
-			echo '<a class="wcp-cat' . esc_attr( $item_id ) . '" ' . $this->link_attrs( 'cat_link_' . $i, $cat['link'] ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo '<a class="wcp-cat' . esc_attr( $item_id ) . '" style="--wcp-tint:' . esc_attr( $this->tint( $i ) ) . '" ' . $this->link_attrs( 'cat_link_' . $i, $cat['link'] ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			echo '<span class="wcp-cat__media">' . $img; // phpcs:ignore WordPress.Security.EscapeOutput
 			if ( ! empty( $cat['item']['badge'] ) ) {
 				echo '<span class="wcp-cat__badge">' . esc_html( $cat['item']['badge'] ) . '</span>';

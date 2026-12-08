@@ -31,6 +31,8 @@ class WCP_Widget_Category_Bar extends WCP_Widget_Base {
 	}
 
 	protected function register_controls() {
+		$this->register_skin_controls();
+
 		$this->start_controls_section( 'section_categories', array( 'label' => __( 'Catégories', 'woo-categorie-plus' ) ) );
 
 		$this->register_category_source_control( 'auto' );

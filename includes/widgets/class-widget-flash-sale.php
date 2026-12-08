@@ -32,6 +32,8 @@ class WCP_Widget_Flash_Sale extends WCP_Widget_Base {
 	}
 
 	protected function register_controls() {
+		$this->register_skin_controls();
+
 		$this->start_controls_section( 'section_header', array( 'label' => __( 'Bandeau', 'woo-categorie-plus' ) ) );
 		$this->add_control(
 			'title',
@@ -190,7 +192,7 @@ class WCP_Widget_Flash_Sale extends WCP_Widget_Base {
 			echo '<p class="wcp-flash__subtitle">' . esc_html( $s['subtitle'] ) . '</p>';
 		}
 		echo '</div>';
-		echo $this->period_countdown( $s, $period, 'wcp-flash__period' ); // phpcs:ignore WordPress.Security.EscapeOutput
+		echo $this->period_countdown( $s, $period, 'wcp-flash__period', 'minimal' !== ( isset( $s['skin'] ) ? $s['skin'] : '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 		if ( ! empty( $s['link']['url'] ) ) {
 			echo '<a class="wcp-flash__more" ' . $this->link_attrs( 'flash_more', $s['link'] ) . '>' . esc_html( $s['link_text'] ) . WCP_Helpers::icon( 'next' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		}

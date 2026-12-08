@@ -33,6 +33,8 @@ class WCP_Widget_Category_Columns extends WCP_Widget_Base {
 	}
 
 	protected function register_controls() {
+		$this->register_skin_controls();
+
 		$this->start_controls_section( 'section_categories', array( 'label' => __( 'Catégories', 'woo-categorie-plus' ) ) );
 
 		$this->register_category_source_control( 'auto' );
@@ -494,7 +496,7 @@ class WCP_Widget_Category_Columns extends WCP_Widget_Base {
 				array( 'loading' => $i < 4 ? 'eager' : 'lazy' )
 			);
 
-			echo '<article class="wcp-colcat' . esc_attr( $item_cls ) . '">';
+			echo '<article class="wcp-colcat' . esc_attr( $item_cls ) . '" style="--wcp-tint:' . esc_attr( $this->tint( $i ) ) . '">';
 
 			if ( 'mosaic' === $style ) {
 				echo '<header class="wcp-colcat__head"><div>';

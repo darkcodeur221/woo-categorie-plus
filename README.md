@@ -2,6 +2,18 @@
 
 Widgets **Elementor** (glisser-déposer) pour **WooCommerce** : présentations modernes de catégories et de produits façon grandes boutiques de mode en ligne, avec prix stylisés, périodes de promotion, comptes à rebours et **défilement infini**.
 
+## Direction artistique « Atelier »
+
+Une ambiance de boutique éditoriale unique : fond crème chaud, titres en serif italique soulignés d'un trait ondulé, accents dégradés « aurore » (corail → rose → violet), vignettes pastel, badges de réduction en forme de tampon, colonnes numérotées 01 / 02 / 03, onglets avec indicateur glissant et Vente Flash « de nuit » avec lueurs et tuiles de compte à rebours.
+
+Chaque widget a, dans l'onglet **Style → Ambiance** :
+- **Ambiance** : *Atelier* (par défaut), *Nuit* (sombre et lumineux) ou *Minimal* (sobre et plat) ;
+- **Couleur d'accent** et **couleur secondaire** ;
+- **Dégradé des badges** : Aurore, Coucher de soleil, Océan, Jardin, Encre ou couleur unie ;
+- **Police des titres** (n'importe quelle police Elementor / Google Fonts).
+
+La grille de catégories propose aussi la forme **« Galet organique »** et les **teintes pastel** automatiques (une couleur par vignette).
+
 ## Les 7 widgets
 
 Dans Elementor, catégorie **« Woo Catégorie Plus »** :

@@ -32,6 +32,8 @@ class WCP_Widget_Category_Tabs extends WCP_Widget_Base {
 	}
 
 	protected function register_controls() {
+		$this->register_skin_controls();
+
 		$this->start_controls_section( 'section_categories', array( 'label' => __( 'Onglets', 'woo-categorie-plus' ) ) );
 
 		$this->add_control(
@@ -273,7 +275,7 @@ class WCP_Widget_Category_Tabs extends WCP_Widget_Base {
 				esc_html( $tab['label'] )
 			);
 		}
-		echo '</div></div>';
+		echo '<span class="wcp-tabs__ink" aria-hidden="true"></span></div></div>';
 
 		foreach ( $tabs as $i => $tab ) {
 			printf(

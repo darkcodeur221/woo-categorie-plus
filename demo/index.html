@@ -6,11 +6,15 @@
 <title>Woo Catégorie Plus — démo des widgets</title>
 <link rel="stylesheet" href="../assets/css/wcp.css">
 <style>
-	body { margin: 0; background: #f6f6f6; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: #222; }
+	body { margin: 0; background: #fbf8f4; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: #1d1a17; transition: background .4s; }
+	body.dark { background: #120f1b; color: #f5f2ff; }
 	.page { max-width: 1360px; margin: 0 auto; padding: 24px 40px 80px; }
-	.demo-title { margin: 44px 0 12px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #999; }
-	.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-	.panel { background: #fff; border-radius: 10px; padding: 18px; }
+	.demo-title { margin: 56px 0 16px; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #a8a09a; }
+	.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+	.panel { background: transparent; }
+	.skins { position: sticky; top: 12px; z-index: 50; display: flex; gap: 6px; width: fit-content; margin: 0 auto; padding: 5px; border-radius: 999px; background: rgba(255,255,255,.8); box-shadow: 0 10px 30px -12px rgba(0,0,0,.25); backdrop-filter: blur(12px); }
+	.skins button { padding: 8px 16px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: #555; cursor: pointer; }
+	.skins button.on { background: #1d1a17; color: #fff; }
 	@media (max-width: 900px) { .row2 { grid-template-columns: 1fr; } .page { padding: 16px; } }
 	/* Simule les variables responsive générées par Elementor */
 	@media (max-width: 1024px) { .catgrid-demo .wcp-catgrid { --wcp-cols: 5; } .wcp-products.cols4 { --wcp-cols: 3; } .feed5 .wcp-products { --wcp-cols: 3; } .colcats-demo .wcp-colcats { --wcp-cols: 2; } }
@@ -18,6 +22,7 @@
 </style>
 </head>
 <body>
+<div class="skins"><button class="on" data-skin="">Atelier</button><button data-skin="nuit">Nuit</button><button data-skin="minimal">Minimal</button></div>
 <div class="page" id="app"></div>
 
 <script>
@@ -42,7 +47,7 @@ function product(i) {
 }
 function card(p, o) {
 	o = o || {};
-	var h = '<div class="wcp-card has-alt"><div class="wcp-card__mediawrap"><a class="wcp-card__media" href="#" aria-label="' + p.name + '">' +
+	var h = '<div class="wcp-card has-alt' + (p.pct ? ' is-sale' : '') + '"><div class="wcp-card__mediawrap"><a class="wcp-card__media" href="#" aria-label="' + p.name + '">' +
 		'<img class="wcp-card__img" loading="lazy" decoding="async" alt="' + p.name + '" src="' + img('wcp' + p.id, 360, 480) + '">' +
 		'<img class="wcp-card__img wcp-card__img--alt" loading="lazy" alt="" aria-hidden="true" src="' + img('wcpalt' + p.id, 360, 480) + '">';
 	if (o.flag && p.pct) h += '<span class="wcp-card__flag">-' + p.pct + '%</span>';
@@ -61,7 +66,8 @@ function countdown(end, a) {
 	a = a || {};
 	var diff = Math.max(0, end - Math.floor(Date.now() / 1000)), d = Math.floor(diff / 86400), units = { d: d, h: Math.floor(diff % 86400 / 3600), m: Math.floor(diff % 3600 / 60), s: diff % 60 };
 	var h = '<span class="wcp-countdown ' + (a.cls || '') + '" data-end="' + end + '" data-on-end="' + (a.onEnd || 'hide') + '" role="timer">';
-	Object.keys(units).forEach(function (u) { h += '<span class="wcp-countdown__unit' + (u === 'd' && !d ? ' is-hidden' : '') + '" data-u="' + u + '"><span class="wcp-countdown__num">' + String(units[u]).padStart(2, '0') + '</span></span>'; });
+	var L = { d: 'jours', h: 'heures', m: 'min', s: 'sec' };
+	Object.keys(units).forEach(function (u) { h += '<span class="wcp-countdown__unit' + (u === 'd' && !d ? ' is-hidden' : '') + '" data-u="' + u + '"><span class="wcp-countdown__num">' + String(units[u]).padStart(2, '0') + '</span>' + (a.labels ? '<span class="wcp-countdown__lbl">' + L[u] + '</span>' : '') + '</span>'; });
 	return h + '</span>';
 }
 function arrow(dir) { return '<button type="button" class="wcp-arrow wcp-arrow--' + dir + '" aria-label="' + dir + '"><svg class="wcp-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + (dir === 'prev' ? 'M15 18l-6-6 6-6' : 'M9 18l6-6-6-6') + '"/></svg></button>'; }
@@ -94,8 +100,9 @@ window.fetch = function (url, opts) {
 var now = Math.floor(Date.now() / 1000), H = '';
 
 H += '<div class="demo-title">Widget · Grille de catégories (carrousel 2 lignes)</div>';
-H += '<div class="catgrid-demo"><div class="wcp wcp-catgrid wcp-catgrid--carousel wcp-shape-squircle wcp-fit-cover wcp-hover-lift" data-rows="2">' + arrow('prev') + '<div class="wcp-catgrid__viewport"><div class="wcp-catgrid__track">';
-CATS.forEach(function (c, i) { H += '<a class="wcp-cat" href="#"><span class="wcp-cat__media"><img loading="lazy" alt="" src="' + img('cat' + i, 220, 220) + '">' + (i === 4 ? '<span class="wcp-cat__badge">Nouveau</span>' : '') + '</span><span class="wcp-cat__label">' + c + '</span></a>'; });
+H += '<div class="catgrid-demo"><div class="wcp wcp-catgrid wcp-catgrid--carousel wcp-shape-squircle wcp-fit-cover wcp-hover-lift wcp-tints" data-rows="2">' + arrow('prev') + '<div class="wcp-catgrid__viewport"><div class="wcp-catgrid__track">';
+var TINTS = ['#ffe3d3','#ebe3ff','#dcf3e6','#dbeafe','#fff0c2','#ffdce7'];
+CATS.forEach(function (c, i) { H += '<a class="wcp-cat" style="--wcp-tint:' + TINTS[i % 6] + '" href="#"><span class="wcp-cat__media"><img loading="lazy" alt="" src="' + img('cat' + i, 220, 220) + '">' + (i === 4 ? '<span class="wcp-cat__badge">Nouveau</span>' : '') + '</span><span class="wcp-cat__label">' + c + '</span></a>'; });
 H += '</div></div>' + arrow('next') + '<div class="wcp-dots" role="tablist"></div></div></div>';
 
 H += '<div class="demo-title">Widget · Boîtes produits (« Prix Mini » avec période de promo, « Tendances » avec #étiquettes)</div><div class="row2 box-demo">';
@@ -104,12 +111,15 @@ H += '<div class="wcp wcp-box"><div class="wcp-box__head"><a class="wcp-box__tit
 H += '</div>';
 
 H += '<div class="demo-title">Widget · Vente Flash (carrousel + défilement infini horizontal, barre « vendus »)</div>';
-H += '<section class="wcp wcp-flash" data-wcp-period><div class="wcp-flash__head"><div class="wcp-flash__titles"><h3 class="wcp-flash__title"><svg class="wcp-icon" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>Vente Flash</h3><p class="wcp-flash__subtitle">Jusqu’à -70% · quantités limitées</p></div><span class="wcp-period wcp-flash__period"><span class="wcp-period__label">Se termine dans</span>' + countdown(now + 86400 * 2 + 3600 * 5 + 61) + '</span><a class="wcp-flash__more" href="#">Voir tout<svg class="wcp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></div><div class="wcp-flash__body">' +
+H += '<section class="wcp wcp-flash" data-wcp-period><div class="wcp-flash__head"><div class="wcp-flash__titles"><h3 class="wcp-flash__title"><svg class="wcp-icon" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>Vente Flash</h3><p class="wcp-flash__subtitle">Jusqu’à -70% · quantités limitées</p></div><span class="wcp-period wcp-flash__period"><span class="wcp-period__label">Se termine dans</span>' + countdown(now + 86400 * 2 + 3600 * 5 + 61, { cls: 'wcp-countdown--tiles', labels: true }) + '</span><a class="wcp-flash__more" href="#">Voir tout<svg class="wcp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></div><div class="wcp-flash__body">' +
 	feed(range(10, 10), { flag: true, old: true, progress: true, timer: true, per: 10 }, { layout: 'carousel', mode: 'infinite', cols: 5, cls: 'cols4' }) + '</div></section>';
 
 H += '<div class="demo-title">Widget · Barre de catégories (noms de plusieurs catégories)</div><div class="panel"><nav class="wcp wcp-bar wcp-bar--thumbs"><div class="wcp-bar__list"><a class="wcp-bar__item is-active" href="#">Tout</a>';
 CATS.slice(0, 10).forEach(function (c, i) { H += '<a class="wcp-bar__item' + (i === 3 ? ' is-highlight' : '') + '" href="#"><span class="wcp-bar__thumb"><img alt="" src="' + img('cat' + i, 60, 60) + '"></span><span class="wcp-bar__name">' + c + '</span>' + (i === 1 ? '<span class="wcp-bar__badge">HOT</span>' : '') + '</a>'; });
 H += '</div></nav></div>';
+H += '<div class="demo-title">Widget · Grille de catégories — forme « Galet organique », grille, contenir</div><div class="wcp wcp-catgrid wcp-catgrid--grid wcp-shape-blob wcp-fit-cover wcp-hover-lift wcp-tints" style="--wcp-cols:6;--wcp-cat-size:130px"><div class="wcp-catgrid__viewport"><div class="wcp-catgrid__track">';
+CATS.slice(6, 12).forEach(function (c, i) { H += '<a class="wcp-cat" style="--wcp-tint:' + TINTS[(i + 2) % 6] + '" href="#"><span class="wcp-cat__media"><img loading="lazy" alt="" src="' + img('blob' + i, 260, 260) + '"></span><span class="wcp-cat__label">' + c + '</span><span class="wcp-cat__count">' + (40 + i * 13) + ' articles</span></a>'; });
+H += '</div></div></div>';
 
 function colcats(style) {
 	var subs = [['Robes','Hauts','Jeans','Manteaux'],['Pulls','Pantalons','Sneakers'],['Garçon','Fille','Bébé','Ados'],['Bagues','Colliers','Montres']];
@@ -121,7 +131,7 @@ function colcats(style) {
 		var media = '<a class="wcp-colcat__media" href="#" tabindex="-1"><img alt="" src="' + img('col' + i, 600, 760) + '"></a>';
 		var title = '<span class="wcp-colcat__sub">' + ['Nouvelle collection','Essentiels','Rentrée','Éclat'][i] + '</span><h3 class="wcp-colcat__title"><a href="#">' + c + '</a></h3><span class="wcp-colcat__count">' + (120 + i * 37) + ' articles</span>';
 		var btn = '<a class="wcp-colcat__btn" href="#">Découvrir<svg class="wcp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>';
-		h += '<article class="wcp-colcat">';
+		h += '<article class="wcp-colcat" style="--wcp-tint:' + ['#ffe3d3','#ebe3ff','#dcf3e6','#dbeafe'][i] + '">';
 		if (style === 'mosaic') h += '<header class="wcp-colcat__head"><div>' + title + '</div>' + badge + '</header>' + minis + chips + btn;
 		else if (style === 'overlay') h += media + badge + '<div class="wcp-colcat__body">' + title + chips + btn + '</div>';
 		else h += media + badge + '<div class="wcp-colcat__body">' + title + chips + minis + btn + '</div>';
@@ -135,7 +145,7 @@ H += '<div class="demo-title">Widget · Colonnes de catégories — style « Mos
 
 H += '<div class="demo-title">Widget · Onglets de catégories (onglets chargés à la demande + bouton « Voir plus »)</div><div class="panel"><div class="wcp wcp-tabs wcp-tabs--pills"><div class="wcp-tabs__top"><h3 class="wcp-tabs__heading">Tendances par catégorie</h3><div class="wcp-tabs__nav" role="tablist">';
 ['Tout','Femme','Homme','Enfants','Chaussures'].forEach(function (t, i) { H += '<button type="button" class="wcp-tab' + (i ? '' : ' is-active') + '" role="tab" id="tb-t' + i + '" aria-controls="tb-p' + i + '" aria-selected="' + (i ? 'false' : 'true') + '" tabindex="' + (i ? -1 : 0) + '">' + t + '</button>'; });
-H += '</div></div>';
+H += '<span class="wcp-tabs__ink" aria-hidden="true"></span></div></div>';
 ['Tout','Femme','Homme','Enfants','Chaussures'].forEach(function (t, i) {
 	H += '<div class="wcp-tabs__panel' + (i ? '' : ' is-active') + '" role="tabpanel" id="tb-p' + i + '"' + (i ? ' hidden' : '') + '>' + feed(i ? [] : range(60, 8), { title: true, sub: 'tag', per: 8 }, { layout: 'grid', mode: 'button', cols: 4, cls: 'cols4', lazy: i > 0 }) + '<div class="wcp-tabs__all"><a href="#">Voir toute la catégorie</a></div></div>';
 });
@@ -146,6 +156,12 @@ H += '<div class="demo-title">Widget · Flux produits « Pour vous » (filtres p
 H += '</div></div></div>' + feed(range(200, 10), { title: true, flag: true, sub: 'tag', cart: true, per: 10 }, { layout: 'grid', mode: 'infinite', cols: 5 }) + '</div></div>';
 
 document.getElementById('app').innerHTML = H;
+document.querySelectorAll('.skins button').forEach(function (b) { b.addEventListener('click', function () {
+	document.querySelectorAll('.skins button').forEach(function (x) { x.classList.toggle('on', x === b); });
+	var app = document.getElementById('app'); app.className = 'page' + (b.dataset.skin ? ' wcp-skin-' + b.dataset.skin : '');
+	document.body.classList.toggle('dark', b.dataset.skin === 'nuit');
+	window.dispatchEvent(new Event('resize'));
+}); });
 </script>
 <script src="../assets/js/wcp.js"></script>
 </body>

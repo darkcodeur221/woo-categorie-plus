@@ -56,6 +56,93 @@ abstract class WCP_Widget_Base extends \Elementor\Widget_Base {
 		return isset( $s[ $key ] ) && 'yes' === $s[ $key ];
 	}
 
+	/** Teintes pastel « Atelier », attribuées en boucle aux vignettes et colonnes. */
+	const TINTS = array( '#ffe3d3', '#ebe3ff', '#dcf3e6', '#dbeafe', '#fff0c2', '#ffdce7' );
+
+	protected function tint( $index ) {
+		return self::TINTS[ $index % count( self::TINTS ) ];
+	}
+
+	/* ==================================================================
+	 * Style : ambiance (commune à tous les widgets)
+	 * ================================================================== */
+
+	protected function register_skin_controls() {
+		$this->start_controls_section(
+			'section_style_skin',
+			array(
+				'label' => __( 'Ambiance', 'woo-categorie-plus' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
+		);
+		$this->add_control(
+			'skin',
+			array(
+				'label'        => __( 'Ambiance', 'woo-categorie-plus' ),
+				'type'         => Controls_Manager::SELECT,
+				'default'      => 'atelier',
+				'options'      => array(
+					'atelier' => __( 'Atelier — éditorial, pastels, aurore', 'woo-categorie-plus' ),
+					'nuit'    => __( 'Nuit — sombre et lumineux', 'woo-categorie-plus' ),
+					'minimal' => __( 'Minimal — sobre et plat', 'woo-categorie-plus' ),
+				),
+				'prefix_class' => 'wcp-skin-',
+			)
+		);
+		$this->add_control(
+			'skin_accent',
+			array(
+				'label'     => __( 'Couleur d’accent', 'woo-categorie-plus' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .wcp' => '--wcp-accent: {{VALUE}};' ),
+			)
+		);
+		$this->add_control(
+			'skin_accent_2',
+			array(
+				'label'     => __( 'Couleur secondaire (#étiquettes)', 'woo-categorie-plus' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .wcp' => '--wcp-accent-2: {{VALUE}};' ),
+			)
+		);
+		$this->add_control(
+			'skin_aurora',
+			array(
+				'label'       => __( 'Dégradé des badges', 'woo-categorie-plus' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => '',
+				'options'     => array(
+					''        => __( 'Aurore (corail → rose → violet)', 'woo-categorie-plus' ),
+					'sunset'  => __( 'Coucher de soleil', 'woo-categorie-plus' ),
+					'ocean'   => __( 'Océan', 'woo-categorie-plus' ),
+					'forest'  => __( 'Jardin', 'woo-categorie-plus' ),
+					'mono'    => __( 'Encre (noir)', 'woo-categorie-plus' ),
+					'accent'  => __( 'Couleur d’accent unie', 'woo-categorie-plus' ),
+				),
+				'selectors_dictionary' => array(
+					'sunset' => 'linear-gradient(115deg, #ffb347 0%, #ff6a3d 50%, #e83e8c 100%)',
+					'ocean'  => 'linear-gradient(115deg, #22d3ee 0%, #3b82f6 50%, #6d28d9 100%)',
+					'forest' => 'linear-gradient(115deg, #a3e635 0%, #10b981 50%, #0f766e 100%)',
+					'mono'   => 'linear-gradient(115deg, #3a3633 0%, #1d1a17 100%)',
+					'accent' => 'linear-gradient(115deg, var(--wcp-accent), var(--wcp-accent))',
+				),
+				'selectors'   => array( '{{WRAPPER}} .wcp' => '--wcp-aurora: {{VALUE}};' ),
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'           => 'skin_display_font',
+				'label'          => __( 'Police des titres', 'woo-categorie-plus' ),
+				'selector'       => '{{WRAPPER}} .wcp-box__title, {{WRAPPER}} .wcp-flash__title, {{WRAPPER}} .wcp-colcat__title, {{WRAPPER}} .wcp-tabs__heading, {{WRAPPER}} .wcp-feedw__heading',
+				'fields_options' => array(
+					'typography' => array( 'label' => __( 'Police des titres', 'woo-categorie-plus' ) ),
+				),
+			)
+		);
+		$this->end_controls_section();
+	}
+
 	/* ==================================================================
 	 * Contrôles : catégories (source auto / manuelle)
 	 * ================================================================== */
@@ -973,7 +1060,7 @@ abstract class WCP_Widget_Base extends \Elementor\Widget_Base {
 				'label'     => __( 'Fond du bouton « Voir plus »', 'woo-categorie-plus' ),
 				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
-				'selectors' => array( '{{WRAPPER}} .wcp-more' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .wcp-more' => 'background: {{VALUE}}; border-color: {{VALUE}};' ),
 			)
 		);
 		$this->add_control(
@@ -981,7 +1068,7 @@ abstract class WCP_Widget_Base extends \Elementor\Widget_Base {
 			array(
 				'label'     => __( 'Texte du bouton « Voir plus »', 'woo-categorie-plus' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .wcp-more' => 'color: {{VALUE}}; border-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .wcp-more' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->end_controls_section();
@@ -1178,7 +1265,7 @@ abstract class WCP_Widget_Base extends \Elementor\Widget_Base {
 		return 'teaser' !== $outside || $this->is_editor();
 	}
 
-	protected function period_countdown( array $s, array $period, $class = '' ) {
+	protected function period_countdown( array $s, array $period, $class = '', $tiles = false ) {
 		if ( ! $period['enabled'] || ! $period['target'] || ! $this->yes( $s, 'period_show_countdown' ) ) {
 			return '';
 		}
@@ -1195,8 +1282,18 @@ abstract class WCP_Widget_Base extends \Elementor\Widget_Base {
 		$html .= WCP_Helpers::countdown_html(
 			$period['target'],
 			array(
-				'show_days' => $this->yes( $s, 'period_show_days' ),
-				'on_end'    => $on_end,
+				'show_days'   => $this->yes( $s, 'period_show_days' ),
+				'on_end'      => $on_end,
+				'show_labels' => $tiles,
+				'class'       => $tiles ? 'wcp-countdown--tiles' : '',
+				'labels'      => $tiles
+					? array(
+						'd' => __( 'jours', 'woo-categorie-plus' ),
+						'h' => __( 'heures', 'woo-categorie-plus' ),
+						'm' => __( 'min', 'woo-categorie-plus' ),
+						's' => __( 'sec', 'woo-categorie-plus' ),
+					)
+					: null,
 			)
 		);
 		return $html . '</span>';

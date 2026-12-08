@@ -30,6 +30,8 @@ class WCP_Widget_Product_Feed extends WCP_Widget_Base {
 	}
 
 	protected function register_controls() {
+		$this->register_skin_controls();
+
 		$this->start_controls_section( 'section_header', array( 'label' => __( 'En-tête & filtres', 'woo-categorie-plus' ) ) );
 		$this->add_control(
 			'heading',
@@ -138,7 +140,6 @@ class WCP_Widget_Product_Feed extends WCP_Widget_Base {
 			array(
 				'label'     => __( 'Fond des filtres collants', 'woo-categorie-plus' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#ffffff',
 				'selectors' => array( '{{WRAPPER}} .wcp-feedw__filters' => '--wcp-sticky-bg: {{VALUE}};' ),
 			)
 		);
